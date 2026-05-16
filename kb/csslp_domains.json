@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "source": "ISC² CSSLP Common Body of Knowledge (2023 Refresh)",
+    "source_url": "https://www.isc2.org/certifications/csslp",
+    "edition": "2023 Refresh",
+    "generated_at": "2026-04-24T02:37:14+00:00",
+    "total_domains": 8,
+    "generator": "build_csslp_domains.py"
+  },
+  "domains": {
+    "D1": {
+      "code": "D1",
+      "name": "Secure Software Concepts",
+      "short": "Concepts",
+      "description": "Core security principles including confidentiality, integrity, availability, authentication, authorization, and accountability. Covers security governance, risk management, and compliance."
+    },
+    "D2": {
+      "code": "D2",
+      "name": "Secure Software Lifecycle Management",
+      "short": "Lifecycle",
+      "description": "Integration of security across the software development lifecycle. Covers security metrics, DevSecOps practices, and program management."
+    },
+    "D3": {
+      "code": "D3",
+      "name": "Secure Software Requirements",
+      "short": "Requirements",
+      "description": "Gathering, analyzing, and documenting security requirements. Covers misuse/abuse cases, compliance, and data classification."
+    },
+    "D4": {
+      "code": "D4",
+      "name": "Secure Software Architecture and Design",
+      "short": "Architecture",
+      "description": "Threat modeling, secure design patterns, and trust boundary definition. Covers defense in depth, least privilege, and secure architectural reviews."
+    },
+    "D5": {
+      "code": "D5",
+      "name": "Secure Software Implementation",
+      "short": "Implementation",
+      "description": "Secure coding practices, input validation, output encoding, error handling, and secure use of cryptography. Covers code reviews and avoidance of common weaknesses (CWEs)."
+    },
+    "D6": {
+      "code": "D6",
+      "name": "Secure Software Testing",
+      "short": "Testing",
+      "description": "Security testing techniques including SAST, DAST, IAST, penetration testing, and fuzz testing. Covers test planning, test data management, and defect tracking."
+    },
+    "D7": {
+      "code": "D7",
+      "name": "Secure Software Deployment, Operations, Maintenance",
+      "short": "Deployment",
+      "description": "Secure configuration, release management, monitoring, incident response, and decommissioning. Covers secrets management and runtime protection."
+    },
+    "D8": {
+      "code": "D8",
+      "name": "Secure Software Supply Chain",
+      "short": "Supply Chain",
+      "description": "Third-party component management, Software Bill of Materials (SBOM), provenance, and vulnerability monitoring of dependencies."
+    }
+  }
+}

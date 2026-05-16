@@ -1,0 +1,288 @@
+{
+  "metadata": {
+    "source": "Joined from cwe_top25.json + csslp_domains.json via Phase→Domain rule",
+    "primary_signal": "introduction_phase (MITRE Modes_Of_Introduction)",
+    "fallback_signal": "mitigation_phase (MITRE Potential_Mitigations)",
+    "generated_at": "2026-05-06T13:07:49+00:00",
+    "total_mappings": 25,
+    "primary_distribution": {
+      "D4": 11,
+      "D5": 13,
+      "D7": 1
+    },
+    "inputs": {
+      "cwe_top25": "data/raw/cwe_top25.json",
+      "csslp_domains": "data/raw/csslp_domains.json"
+    },
+    "mapping_rule": {
+      "Policy": "D3",
+      "Requirements": "D3",
+      "Architecture and Design": "D4",
+      "Build and Compilation": "D5",
+      "Implementation": "D5",
+      "Testing": "D6",
+      "Documentation": "D2",
+      "Bundling": "D5",
+      "Distribution": "D8",
+      "Installation": "D7",
+      "System Configuration": "D7",
+      "Operation": "D7",
+      "Patching and Maintenance": "D7",
+      "Effectiveness": "D6"
+    },
+    "generator": "build_cwe_csslp_mapping.py"
+  },
+  "mappings": {
+    "CWE-119": {
+      "cwe_id": "CWE-119",
+      "cwe_name": "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "cwe_full_name": "Improper Restriction of Operations within the Bounds of a Memory Buffer",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Improper Restriction of Operations within the Bounds of a Memory Buffer (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-125": {
+      "cwe_id": "CWE-125",
+      "cwe_name": "Out-of-bounds Read",
+      "cwe_full_name": "Out-of-bounds Read",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Out-of-bounds Read (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-190": {
+      "cwe_id": "CWE-190",
+      "cwe_name": "Integer Overflow or Wraparound",
+      "cwe_full_name": "Integer Overflow or Wraparound",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Integer Overflow or Wraparound (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-20": {
+      "cwe_id": "CWE-20",
+      "cwe_name": "Improper Input Validation",
+      "cwe_full_name": "Improper Input Validation",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Improper Input Validation (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation)."
+    },
+    "CWE-200": {
+      "cwe_id": "CWE-200",
+      "cwe_name": "Exposure of Sensitive Information to an Unauthorized Actor",
+      "cwe_full_name": "Exposure of Sensitive Information to an Unauthorized Actor",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Exposure of Sensitive Information to an Unauthorized Actor (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation)."
+    },
+    "CWE-22": {
+      "cwe_id": "CWE-22",
+      "cwe_name": "Path Traversal",
+      "cwe_full_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Path Traversal (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-269": {
+      "cwe_id": "CWE-269",
+      "cwe_name": "Improper Privilege Management",
+      "cwe_full_name": "Improper Privilege Management",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5",
+        "D7"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Improper Privilege Management (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation), D7 (Deployment)."
+    },
+    "CWE-287": {
+      "cwe_id": "CWE-287",
+      "cwe_name": "Improper Authentication",
+      "cwe_full_name": "Improper Authentication",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Improper Authentication (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation)."
+    },
+    "CWE-306": {
+      "cwe_id": "CWE-306",
+      "cwe_name": "Missing Authentication for Critical Function",
+      "cwe_full_name": "Missing Authentication for Critical Function",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D7"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Missing Authentication for Critical Function (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D7 (Deployment)."
+    },
+    "CWE-352": {
+      "cwe_id": "CWE-352",
+      "cwe_name": "CSRF",
+      "cwe_full_name": "Cross-Site Request Forgery (CSRF)",
+      "primary_domain": "D4",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for CSRF (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture)."
+    },
+    "CWE-400": {
+      "cwe_id": "CWE-400",
+      "cwe_name": "Uncontrolled Resource Consumption",
+      "cwe_full_name": "Uncontrolled Resource Consumption",
+      "primary_domain": "D7",
+      "secondary_domains": [
+        "D4",
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Operation' for Uncontrolled Resource Consumption (source: introduction_phase), which aligns with CSSLP domain D7 (Deployment). Supporting domains: D4 (Architecture), D5 (Implementation)."
+    },
+    "CWE-416": {
+      "cwe_id": "CWE-416",
+      "cwe_name": "Use After Free",
+      "cwe_full_name": "Use After Free",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Use After Free (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-434": {
+      "cwe_id": "CWE-434",
+      "cwe_name": "Unrestricted Upload of File with Dangerous Type",
+      "cwe_full_name": "Unrestricted Upload of File with Dangerous Type",
+      "primary_domain": "D5",
+      "secondary_domains": [
+        "D4"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Unrestricted Upload of File with Dangerous Type (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation). Supporting domains: D4 (Architecture)."
+    },
+    "CWE-476": {
+      "cwe_id": "CWE-476",
+      "cwe_name": "NULL Pointer Dereference",
+      "cwe_full_name": "NULL Pointer Dereference",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for NULL Pointer Dereference (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-502": {
+      "cwe_id": "CWE-502",
+      "cwe_name": "Deserialization of Untrusted Data",
+      "cwe_full_name": "Deserialization of Untrusted Data",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Deserialization of Untrusted Data (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation)."
+    },
+    "CWE-77": {
+      "cwe_id": "CWE-77",
+      "cwe_name": "Command Injection",
+      "cwe_full_name": "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Command Injection (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-78": {
+      "cwe_id": "CWE-78",
+      "cwe_name": "OS Command Injection",
+      "cwe_full_name": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for OS Command Injection (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-787": {
+      "cwe_id": "CWE-787",
+      "cwe_name": "Out-of-bounds Write",
+      "cwe_full_name": "Out-of-bounds Write",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Out-of-bounds Write (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-79": {
+      "cwe_id": "CWE-79",
+      "cwe_name": "Cross-site Scripting",
+      "cwe_full_name": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Cross-site Scripting (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-798": {
+      "cwe_id": "CWE-798",
+      "cwe_name": "Use of Hard-coded Credentials",
+      "cwe_full_name": "Use of Hard-coded Credentials",
+      "primary_domain": "D4",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Use of Hard-coded Credentials (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture)."
+    },
+    "CWE-862": {
+      "cwe_id": "CWE-862",
+      "cwe_name": "Missing Authorization",
+      "cwe_full_name": "Missing Authorization",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5",
+        "D7"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Missing Authorization (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation), D7 (Deployment)."
+    },
+    "CWE-863": {
+      "cwe_id": "CWE-863",
+      "cwe_name": "Incorrect Authorization",
+      "cwe_full_name": "Incorrect Authorization",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5",
+        "D7"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for Incorrect Authorization (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation), D7 (Deployment)."
+    },
+    "CWE-89": {
+      "cwe_id": "CWE-89",
+      "cwe_name": "SQL Injection",
+      "cwe_full_name": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for SQL Injection (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    },
+    "CWE-918": {
+      "cwe_id": "CWE-918",
+      "cwe_name": "SSRF",
+      "cwe_full_name": "Server-Side Request Forgery (SSRF)",
+      "primary_domain": "D4",
+      "secondary_domains": [
+        "D5"
+      ],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Architecture and Design' for SSRF (source: introduction_phase), which aligns with CSSLP domain D4 (Architecture). Supporting domains: D5 (Implementation)."
+    },
+    "CWE-94": {
+      "cwe_id": "CWE-94",
+      "cwe_name": "Code Injection",
+      "cwe_full_name": "Improper Control of Generation of Code ('Code Injection')",
+      "primary_domain": "D5",
+      "secondary_domains": [],
+      "phase_source": "introduction_phase",
+      "rationale": "MITRE specifies SDLC phase 'Implementation' for Code Injection (source: introduction_phase), which aligns with CSSLP domain D5 (Implementation)."
+    }
+  }
+}
