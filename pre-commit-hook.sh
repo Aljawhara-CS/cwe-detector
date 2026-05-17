@@ -15,7 +15,7 @@ echo -e "${BLUE}🔍 CWE Vulnerability Detector — Pre-commit Check${NC}"
 echo "=================================================="
 
 # Get staged Python files
-STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.py$' || true)
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(py|go|java|cpp|ts|tsx|rs|js|ex|rb|php|cs)$' || true)
 
 if [ -z "$STAGED_FILES" ]; then
     echo -e "${GREEN}✓ No Python files staged. Skipping check.${NC}"
