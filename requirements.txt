@@ -4,3 +4,5 @@ peft==0.13.0
 scikit-learn==1.8.0
 joblib==1.5.3
 numpy==2.0.0
+tree-sitter==0.25.2
+tree-sitter-language-pack==1.6.2

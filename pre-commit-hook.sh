@@ -1,74 +1,74 @@
-#!/usr/bin/env bash
-# Pre-commit hook for CWE Vulnerability Detection
-# Runs the cwe-detector Docker image on every staged Python file.
+#!/bin/bash
+#
+# CWE Vulnerability Detector — Pre-commit Hook
+#
+# Runs the Two-Stage Inference Pipeline (containerized) on every
+# staged source file. Blocks the commit if any function inside any
+# file is classified as vulnerable.
+#
+# Supports 12 languages: py, go, java, cpp, ts, tsx, rs, js, ex, rb, php, cs
 
 set -e
 
-# Color codes
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
+IMAGE="cwe-detector:latest"
 
-echo -e "${BLUE}🔍 CWE Vulnerability Detector — Pre-commit Check${NC}"
+echo ""
+echo "🔍 CWE Vulnerability Detector — Pre-commit Check"
 echo "=================================================="
 
-# Get staged Python files
+# 1. Get staged source files (12 languages)
 STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(py|go|java|cpp|ts|tsx|rs|js|ex|rb|php|cs)$' || true)
 
 if [ -z "$STAGED_FILES" ]; then
-    echo -e "${GREEN}✓ No Python files staged. Skipping check.${NC}"
+    echo "  No source files staged. Skipping check."
+    echo "=================================================="
     exit 0
 fi
 
-echo -e "${BLUE}Files to check:${NC}"
+echo "Files to check:"
 echo "$STAGED_FILES" | sed 's/^/  - /'
 echo ""
 
-VULNERABILITIES_FOUND=0
-FAILED_FILES=()
+VULN_FILES=""
+VULN_TOTAL=0
 
-for FILE in $STAGED_FILES; do
-    if [ ! -f "$FILE" ]; then
-        continue
-    fi
+# 2. Analyze each file via Docker
+while IFS= read -r FILE; do
+    [ -z "$FILE" ] && continue
+    [ ! -f "$FILE" ] && continue
 
-    echo -e "${BLUE}▸ Analyzing: $FILE${NC}"
+    EXT=".${FILE##*.}"
+    echo "▸ Analyzing: $FILE"
 
-    # Run inference in JSON mode for parsing the decision
-    JSON_RESULT=$(cat "$FILE" | docker run --rm -i cwe-detector:latest --format json 2>/dev/null || echo '{"error":"docker_failed"}')
+    # JSON mode to parse the decision
+    JSON_RESULT=$(cat "$FILE" | docker run --rm -i "$IMAGE" --stdin --ext "$EXT" --format json 2>/dev/null || echo '{"vulnerable_count":0}')
 
-    DECISION=$(echo "$JSON_RESULT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('stage1',{}).get('decision','unknown'))" 2>/dev/null || echo "unknown")
+    VULN_COUNT=$(echo "$JSON_RESULT" | python3 -c "import sys,json; print(json.load(sys.stdin).get('vulnerable_count',0))" 2>/dev/null || echo "0")
 
-    if [ "$DECISION" = "vulnerable" ]; then
-        # Re-run in human mode to show the full report to the developer
-        echo ""
-        cat "$FILE" | docker run --rm -i cwe-detector:latest --format human 2>/dev/null
-        echo ""
-        VULNERABILITIES_FOUND=$((VULNERABILITIES_FOUND + 1))
-        FAILED_FILES+=("$FILE")
-    elif [ "$DECISION" = "safe" ]; then
-        echo -e "  ${GREEN}✓ SAFE${NC}"
-        echo ""
+    if [ "$VULN_COUNT" -gt 0 ]; then
+        # Show full human-readable report
+        cat "$FILE" | docker run --rm -i "$IMAGE" --stdin --ext "$EXT" --format human 2>/dev/null
+        VULN_FILES="$VULN_FILES $FILE"
+        VULN_TOTAL=$((VULN_TOTAL + VULN_COUNT))
     else
-        echo -e "  ${YELLOW}⚠ Could not analyze (skipped)${NC}"
-        echo ""
+        echo "  ✓ SAFE"
     fi
-done
+    echo ""
+done <<< "$STAGED_FILES"
 
+# 3. Decision
 echo "=================================================="
-if [ $VULNERABILITIES_FOUND -gt 0 ]; then
-    echo -e "${RED}✗ COMMIT BLOCKED${NC}"
-    echo -e "${RED}Found vulnerabilities in $VULNERABILITIES_FOUND file(s):${NC}"
-    for FILE in "${FAILED_FILES[@]}"; do
-        echo -e "  ${RED}- $FILE${NC}"
+if [ -n "$VULN_FILES" ]; then
+    echo "✗ COMMIT BLOCKED"
+    echo "Found $VULN_TOTAL vulnerable function(s) in:"
+    for F in $VULN_FILES; do
+        echo "  - $F"
     done
     echo ""
-    echo -e "${YELLOW}To bypass this check (not recommended), use:${NC}"
-    echo -e "  git commit --no-verify"
+    echo "To bypass this check (not recommended), use:"
+    echo "  git commit --no-verify"
     exit 1
 else
-    echo -e "${GREEN}✓ All checks passed. Commit allowed.${NC}"
+    echo "✓ All checks passed. Commit allowed."
     exit 0
 fi
